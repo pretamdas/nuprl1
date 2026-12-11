@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NuPRL — Nuclear, Particle and Radiation Research Laboratory, PUST</title>
+<meta name="claude:search" content="Website for a university physics research group working on nuclear, particle and radiation science, with links to a CERN heavy-ion experiment. Visitors read about research areas, the lab head, collaborations, publications and news, and find a PhD opening with eligibility and how to apply. A clean academic lab site with an interactive chart of nuclides as its hero picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, academic — a serious lab with quiet pride.
+   IDEA: the chart of nuclides (Segrè chart), the map every nuclear physicist works from.
+   PICTURE: a live nuclide chart, valley of stability lit, decay modes coloured.
+   COLOUR and TYPE: Cherenkov blue dominant, ink support, trefoil yellow accent; Sora + Inter.
+   LAYOUT: full-width bands, sticky nav, chart beside the lab name, sections in reading order. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--soft:light-dark(#f1f5fb,#111a2c);--ink:light-dark(#0d1626,#e8eef8);--mute:light-dark(#4b5870,#9fb0c8);--line:light-dark(#d9e1ec,#22314b);--blue:light-dark(#1f5eff,#5b8cff);--deep:light-dark(#0a2a7a,#0f2558);--yel:#f5c400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:19px}
+a{color:var(--blue)}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:70ch;font-size:17px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.nw{white-space:nowrap}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:6px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 20px Sora,sans-serif;margin-right:auto;min-height:44px}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 11px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover{background:var(--soft)}
+.links a.hl{background:var(--yel);color:#0d1626;font-weight:600}
+#menu{display:none;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 15px Inter}
+@media(max-width:1000px){#menu{display:block}.links{display:none;width:100%;flex-direction:column}.links.open{display:flex}}
+.ann{background:var(--deep);color:#fff;font-size:15px}
+.ann .tk{display:flex;align-items:center;min-height:44px}
+.tl-lab{flex:none;background:var(--yel);color:#0d1626;font-weight:700;padding:0 16px;align-self:stretch;display:flex;align-items:center}
+.tw{overflow:hidden;flex:1}
+.tr{display:flex;width:max-content;animation:tick 40s linear infinite}
+.tr .dup{display:flex}
+.ann:hover .tr,.ann:focus-within .tr{animation-play-state:paused}
+.ti{white-space:nowrap;padding:0 28px;border-right:1px solid rgba(255,255,255,.25)}
+.ann b{color:var(--yel)}.ann a{color:#fff;font-weight:500;text-decoration:none}.ann a:hover{text-decoration:underline}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tr .dup{display:none}.tr{width:auto;flex-direction:column;padding:8px 0}.ti{white-space:normal;border:0;padding:2px 16px}}
+</style>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true"><circle r="4" fill="var(--yel)"/><g fill="none" stroke="var(--blue)" stroke-width="2"><ellipse rx="15" ry="6"/><ellipse rx="15" ry="6" transform="rotate(60)"/><ellipse rx="15" ry="6" transform="rotate(-60)"/></g></svg>NuPRL</a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <div class="links" id="links">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#people">People</a><a href="#team">Researchers &amp; students</a><a href="#tools">Tools</a><a href="#collab">Collaborations</a><a href="#news">News</a><a href="#activities">Activities</a><a href="#outreach">Outreach</a><a href="#contact">Contact</a><a href="#publications">Publications</a><a class="hl" href="#phd">PhD position</a>
+  </div>
+</div></nav>
+<div class="ann" role="region" aria-label="Latest updates"><div class="tk">
+  <span class="tl-lab">Latest</span>
+  <div class="tw"><div class="tr"><span class="ti"><a href="#phd"><b>Now recruiting:</b> Ph.D. position in Experimental Nuclear and Particle Physics — CERN NA61/SHINE research programme. Apply by 10 December 2026 →</a></span><span class="ti"><a href="#news">NuPRL takes part in the NA61/SHINE "Correlation Kielce with Charm" meeting in Kielce, Poland</a></span><span class="ti"><a href="#team">Meet our researchers and students</a></span><span aria-hidden="true" class="dup"><span class="ti"><a tabindex="-1" href="#phd"><b>Now recruiting:</b> Ph.D. position in Experimental Nuclear and Particle Physics — CERN NA61/SHINE research programme. Apply by 10 December 2026 →</a></span><span class="ti"><a tabindex="-1" href="#news">NuPRL takes part in the NA61/SHINE "Correlation Kielce with Charm" meeting in Kielce, Poland</a></span><span class="ti"><a tabindex="-1" href="#team">Meet our researchers and students</a></span></span></div></div>
+</div></div>
+
+<style>
+.cover{background:#0a1f5c;line-height:0}
+.cover svg{display:block;width:100%;height:auto;max-height:560px;margin:0 auto;max-width:1640px}
+@media(max-width:700px){.cover svg{height:300px;max-height:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<div class="cover" id="top"><h1 class="sr">Nuclear, Particle and Radiation Research Laboratory (NuPRL), Department of Physics, Pabna University of Science and Technology, Bangladesh</h1>
+<svg id="cov" viewBox="0 0 1640 624" preserveAspectRatio="xMidYMid slice" role="img" aria-label="NuPRL cover: particle tracks fanning out from a collision point through detector chambers, beside the lab's name" fill="none">
+
+<defs><radialGradient id="cvg"><stop offset="0" stop-color="#5b8cff" stop-opacity=".55"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient>
+<pattern id="cvpad" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#ffffff" stroke-opacity=".05"/></pattern></defs>
+<rect width="1640" height="624" fill="url(#cvpad)"/>
+<g fill="#ffffff" fill-opacity=".035" stroke="#ffffff" stroke-opacity=".2" stroke-width="1.5"><rect x="980" y="236" width="170" height="172" rx="6"/><rect x="1200" y="222" width="170" height="200" rx="6"/><rect x="1410" y="96" width="210" height="200" rx="6"/><rect x="1410" y="328" width="210" height="200" rx="6"/></g>
+<line x1="880" y1="322" x2="900" y2="322" stroke="#f5c400" stroke-width="3"/>
+<circle cx="900" cy="322" r="120" fill="url(#cvg)"/>
+<g stroke-linecap="round" stroke-linejoin="round"><path d="M900 322 L951 315 L1001 303 L1050 289 L1098 270 L1144 248 L1189 223 L1232 195 L1272 163 L1310 129 L1346 91 L1378 52 L1408 10" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L939 327 L978 332 L1018 336 L1057 339 L1097 342 L1136 345 L1176 347 L1215 348 L1255 349 L1294 349 L1334 349 L1373 349" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L952 317 L1005 316 L1057 319 L1109 326 L1160 337 L1210 352 L1259 371 L1306 394 L1351 421 L1394 451 L1434 485 L1472 521" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L946 326 L992 328 L1038 330 L1085 331 L1131 330 L1177 329 L1223 326 L1269 322 L1315 318 L1361 312 L1407 306 L1452 298" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L944 349 L986 378 L1028 408 L1069 440 L1109 472 L1147 506 L1185 542 L1221 578 L1257 615" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L952 327 L1005 328 L1058 326 L1110 320 L1162 311 L1213 298 L1263 282 L1312 262 L1359 239 L1405 213 L1449 184 L1490 152" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L947 339 L994 354 L1042 368 L1090 382 L1139 394 L1187 405 L1236 415 L1285 424 L1334 431 L1384 438 L1433 443 L1483 448" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L963 341 L1025 362 L1086 385 L1146 411 L1206 439 L1264 469 L1321 501 L1377 536 L1431 572 L1484 611" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L943 320 L985 315 L1027 307 L1069 297 L1109 285 L1149 270 L1188 253 L1227 234 L1263 212 L1299 188 L1333 162 L1365 135" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L941 330 L983 339 L1024 348 L1065 359 L1106 370 L1146 381 L1187 394 L1227 407 L1267 420 L1306 435 L1346 450 L1385 465" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L948 335 L995 351 L1041 369 L1086 390 L1130 413 L1172 439 L1213 467 L1253 497 L1291 529 L1326 563 L1361 599 L1393 637" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L952 331 L1004 339 L1056 347 L1108 353 L1161 357 L1213 361 L1266 364 L1319 366 L1371 367 L1424 366 L1477 365 L1529 362" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L948 315 L996 309 L1044 304 L1092 301 L1141 298 L1189 297 L1237 297 L1286 298 L1334 300 L1382 303 L1431 307 L1479 313" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L951 345 L1001 370 L1051 397 L1099 425 L1147 454 L1193 485 L1239 518 L1284 551 L1327 587 L1370 623" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L946 318 L991 316 L1037 315 L1083 316 L1129 319 L1174 323 L1220 329 L1265 337 L1310 346 L1354 357 L1398 370 L1442 384" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L941 305 L982 287 L1023 268 L1063 249 L1103 229 L1143 209 L1182 188 L1222 166 L1260 144 L1299 121 L1337 98 L1375 74" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L940 316 L981 312 L1022 310 L1062 310 L1103 311 L1144 315 L1184 321 L1224 328 L1264 338 L1303 349 L1341 363 L1379 378" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L948 326 L996 332 L1043 342 L1089 356 L1134 372 L1179 391 L1221 413 L1262 438 L1302 466 L1339 496 L1375 528 L1408 563" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L962 349 L1023 378 L1084 409 L1144 441 L1202 475 L1260 511 L1317 548 L1372 587 L1427 628" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L935 310 L970 298 L1006 287 L1041 276 L1077 265 L1113 255 L1149 246 L1185 236 L1221 228 L1257 219 L1294 211 L1330 204" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L938 323 L977 325 L1015 328 L1053 331 L1091 334 L1129 339 L1168 343 L1206 348 L1243 354 L1281 360 L1319 367 L1357 374" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L945 330 L989 337 L1034 342 L1079 346 L1124 349 L1169 351 L1215 351 L1260 350 L1305 348 L1350 345 L1395 340 L1440 334" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L959 345 L1019 366 L1080 385 L1141 402 L1203 416 L1266 428 L1329 438 L1392 445 L1455 450 L1519 453 L1582 453 L1646 451" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L946 318 L992 315 L1038 313 L1084 313 L1130 314 L1176 316 L1222 320 L1268 325 L1314 331 L1359 339 L1404 348 L1449 358" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L935 316 L970 309 L1005 302 L1040 294 L1074 285 L1109 275 L1143 265 L1177 253 L1211 242 L1244 229 L1277 216 L1310 202" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L937 323 L974 322 L1011 317 L1048 310 L1084 301 L1119 288 L1153 273 L1186 256 L1217 236 L1247 214 L1275 189 L1302 163" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L937 320 L974 317 L1011 314 L1048 309 L1085 305 L1121 299 L1158 293 L1195 287 L1231 280 L1267 272 L1303 263 L1339 254" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L949 325 L998 330 L1046 336 L1095 343 L1143 351 L1192 360 L1240 370 L1287 381 L1335 394 L1382 407 L1429 422 L1475 437" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L925 298 L951 275 L978 252 L1004 230 L1032 208 L1059 187 L1087 166 L1116 146 L1144 127 L1174 108 L1203 89 L1233 71" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L949 326 L998 331 L1047 336 L1096 343 L1144 351 L1193 359 L1241 369 L1289 379 L1337 391 L1385 403 L1432 417 L1479 431" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L951 315 L1003 311 L1054 311 L1106 313 L1157 318 L1208 326 L1258 337 L1308 351 L1357 367 L1405 387 L1451 409 L1496 434" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L963 322 L1027 323 L1090 326 L1153 330 L1216 335 L1279 341 L1342 349 L1405 358 L1467 368 L1530 380 L1592 392 L1653 406" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L940 320 L980 317 L1019 313 L1059 308 L1098 302 L1137 295 L1176 287 L1215 277 L1253 267 L1291 255 L1329 243 L1367 229" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L952 338 L1003 354 L1054 372 L1105 392 L1155 412 L1205 434 L1254 457 L1302 481 L1350 506 L1397 533 L1444 561 L1490 589" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L959 321 L1018 319 L1076 316 L1135 312 L1193 306 L1252 299 L1310 290 L1368 281 L1426 270 L1483 258 L1541 244 L1598 230" stroke="#ffffff" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L932 317 L965 312 L997 308 L1030 305 L1062 303 L1095 301 L1128 300 L1161 300 L1193 301 L1226 302 L1259 304 L1291 307" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L966 322 L1032 324 L1098 329 L1163 337 L1229 347 L1293 360 L1358 375 L1421 392 L1484 412 L1546 435 L1608 460" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L934 331 L968 342 L1001 355 L1033 369 L1065 384 L1096 402 L1126 420 L1155 441 L1183 462 L1210 485 L1236 510 L1260 535" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L955 311 L1009 298 L1062 284 L1116 268 L1168 250 L1221 231 L1272 210 L1323 188 L1373 164 L1422 138 L1471 111 L1519 82" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L935 331 L970 340 L1005 349 L1040 356 L1075 364 L1111 371 L1146 377 L1182 383 L1217 389 L1253 394 L1289 399 L1325 403" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L955 318 L1009 312 L1064 304 L1118 294 L1172 283 L1225 270 L1278 255 L1330 238 L1382 220 L1433 200 L1484 178 L1534 154" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L958 313 L1017 307 L1076 302 L1134 299 L1193 298 L1252 300 L1311 303 L1370 308 L1428 315 L1486 324 L1544 335 L1602 348" stroke="#f5c400" stroke-opacity=".9" stroke-width="2"/><path d="M900 322 L960 348 L1021 369 L1083 386 L1147 398 L1211 406 L1276 410 L1341 408 L1406 402 L1469 392 L1533 377 L1594 357 L1655 333" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L940 357 L981 391 L1024 425 L1066 457 L1110 488 L1154 518 L1199 546 L1245 574 L1292 601 L1339 626" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L961 325 L1022 320 L1082 310 L1140 292 L1197 269 L1250 239 L1300 204 L1345 164 L1386 119 L1422 69 L1452 16" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/><path d="M900 322 L966 316 L1031 307 L1096 296 L1161 283 L1225 268 L1288 250 L1351 231 L1413 209 L1475 185 L1535 159 L1595 131 L1654 101" stroke="#8fb0ff" stroke-opacity=".55" stroke-width="1.4"/></g>
+<g fill="#ffffff" fill-opacity=".55"><circle cx="1001" cy="303" r="2"/><circle cx="1098" cy="270" r="2"/><circle cx="1189" cy="223" r="2"/><circle cx="1272" cy="163" r="2"/><circle cx="1346" cy="91" r="2"/><circle cx="1408" cy="10" r="2"/><circle cx="1057" cy="339" r="2"/><circle cx="1136" cy="345" r="2"/><circle cx="1215" cy="348" r="2"/><circle cx="1294" cy="349" r="2"/><circle cx="1373" cy="349" r="2"/><circle cx="1005" cy="316" r="2"/><circle cx="1109" cy="326" r="2"/><circle cx="1210" cy="352" r="2"/><circle cx="1306" cy="394" r="2"/><circle cx="1394" cy="451" r="2"/><circle cx="1472" cy="521" r="2"/><circle cx="992" cy="328" r="2"/><circle cx="1085" cy="331" r="2"/><circle cx="1177" cy="329" r="2"/><circle cx="1269" cy="322" r="2"/><circle cx="1361" cy="312" r="2"/><circle cx="1452" cy="298" r="2"/><circle cx="986" cy="378" r="2"/><circle cx="1069" cy="440" r="2"/><circle cx="1147" cy="506" r="2"/><circle cx="1221" cy="578" r="2"/><circle cx="1005" cy="328" r="2"/><circle cx="1110" cy="320" r="2"/><circle cx="1213" cy="298" r="2"/><circle cx="1312" cy="262" r="2"/><circle cx="1405" cy="213" r="2"/><circle cx="1490" cy="152" r="2"/><circle cx="994" cy="354" r="2"/><circle cx="1090" cy="382" r="2"/><circle cx="1187" cy="405" r="2"/><circle cx="1285" cy="424" r="2"/><circle cx="1384" cy="438" r="2"/><circle cx="1483" cy="448" r="2"/><circle cx="1025" cy="362" r="2"/><circle cx="1146" cy="411" r="2"/><circle cx="1264" cy="469" r="2"/><circle cx="1377" cy="536" r="2"/><circle cx="1484" cy="611" r="2"/><circle cx="985" cy="315" r="2"/><circle cx="1069" cy="297" r="2"/><circle cx="1149" cy="270" r="2"/><circle cx="1227" cy="234" r="2"/><circle cx="1299" cy="188" r="2"/><circle cx="1365" cy="135" r="2"/><circle cx="983" cy="339" r="2"/><circle cx="1065" cy="359" r="2"/><circle cx="1146" cy="381" r="2"/><circle cx="1227" cy="407" r="2"/><circle cx="1306" cy="435" r="2"/><circle cx="1385" cy="465" r="2"/><circle cx="995" cy="351" r="2"/><circle cx="1086" cy="390" r="2"/><circle cx="1172" cy="439" r="2"/><circle cx="1253" cy="497" r="2"/><circle cx="1326" cy="563" r="2"/><circle cx="1393" cy="637" r="2"/><circle cx="1004" cy="339" r="2"/><circle cx="1108" cy="353" r="2"/><circle cx="1213" cy="361" r="2"/><circle cx="1319" cy="366" r="2"/><circle cx="1424" cy="366" r="2"/><circle cx="1529" cy="362" r="2"/><circle cx="996" cy="309" r="2"/><circle cx="1092" cy="301" r="2"/><circle cx="1189" cy="297" r="2"/><circle cx="1286" cy="298" r="2"/><circle cx="1382" cy="303" r="2"/><circle cx="1479" cy="313" r="2"/><circle cx="1001" cy="370" r="2"/><circle cx="1099" cy="425" r="2"/><circle cx="1193" cy="485" r="2"/><circle cx="1284" cy="551" r="2"/><circle cx="1370" cy="623" r="2"/><circle cx="991" cy="316" r="2"/><circle cx="1083" cy="316" r="2"/><circle cx="1174" cy="323" r="2"/><circle cx="1265" cy="337" r="2"/><circle cx="1354" cy="357" r="2"/><circle cx="1442" cy="384" r="2"/><circle cx="982" cy="287" r="2"/><circle cx="1063" cy="249" r="2"/><circle cx="1143" cy="209" r="2"/><circle cx="1222" cy="166" r="2"/><circle cx="1299" cy="121" r="2"/><circle cx="1375" cy="74" r="2"/><circle cx="981" cy="312" r="2"/><circle cx="1062" cy="310" r="2"/><circle cx="1144" cy="315" r="2"/><circle cx="1224" cy="328" r="2"/><circle cx="1303" cy="349" r="2"/><circle cx="1379" cy="378" r="2"/><circle cx="996" cy="332" r="2"/><circle cx="1089" cy="356" r="2"/><circle cx="1179" cy="391" r="2"/><circle cx="1262" cy="438" r="2"/><circle cx="1339" cy="496" r="2"/><circle cx="1408" cy="563" r="2"/><circle cx="1023" cy="378" r="2"/><circle cx="1144" cy="441" r="2"/><circle cx="1260" cy="511" r="2"/><circle cx="1372" cy="587" r="2"/><circle cx="1041" cy="276" r="2"/><circle cx="1113" cy="255" r="2"/><circle cx="1185" cy="236" r="2"/><circle cx="1257" cy="219" r="2"/><circle cx="1330" cy="204" r="2"/><circle cx="1053" cy="331" r="2"/><circle cx="1129" cy="339" r="2"/><circle cx="1206" cy="348" r="2"/><circle cx="1281" cy="360" r="2"/><circle cx="1357" cy="374" r="2"/><circle cx="989" cy="337" r="2"/><circle cx="1079" cy="346" r="2"/><circle cx="1169" cy="351" r="2"/><circle cx="1260" cy="350" r="2"/><circle cx="1350" cy="345" r="2"/><circle cx="1440" cy="334" r="2"/><circle cx="1019" cy="366" r="2"/><circle cx="1141" cy="402" r="2"/><circle cx="1266" cy="428" r="2"/><circle cx="1392" cy="445" r="2"/><circle cx="1519" cy="453" r="2"/><circle cx="992" cy="315" r="2"/><circle cx="1084" cy="313" r="2"/><circle cx="1176" cy="316" r="2"/><circle cx="1268" cy="325" r="2"/><circle cx="1359" cy="339" r="2"/><circle cx="1449" cy="358" r="2"/><circle cx="1040" cy="294" r="2"/><circle cx="1109" cy="275" r="2"/><circle cx="1177" cy="253" r="2"/><circle cx="1244" cy="229" r="2"/><circle cx="1310" cy="202" r="2"/><circle cx="1048" cy="310" r="2"/><circle cx="1119" cy="288" r="2"/><circle cx="1186" cy="256" r="2"/><circle cx="1247" cy="214" r="2"/><circle cx="1302" cy="163" r="2"/><circle cx="1048" cy="309" r="2"/><circle cx="1121" cy="299" r="2"/><circle cx="1195" cy="287" r="2"/><circle cx="1267" cy="272" r="2"/><circle cx="1339" cy="254" r="2"/><circle cx="998" cy="330" r="2"/><circle cx="1095" cy="343" r="2"/><circle cx="1192" cy="360" r="2"/><circle cx="1287" cy="381" r="2"/><circle cx="1382" cy="407" r="2"/><circle cx="1475" cy="437" r="2"/><circle cx="1004" cy="230" r="2"/><circle cx="1059" cy="187" r="2"/><circle cx="1116" cy="146" r="2"/><circle cx="1174" cy="108" r="2"/><circle cx="1233" cy="71" r="2"/><circle cx="998" cy="331" r="2"/><circle cx="1096" cy="343" r="2"/><circle cx="1193" cy="359" r="2"/><circle cx="1289" cy="379" r="2"/><circle cx="1385" cy="403" r="2"/><circle cx="1479" cy="431" r="2"/><circle cx="1003" cy="311" r="2"/><circle cx="1106" cy="313" r="2"/><circle cx="1208" cy="326" r="2"/><circle cx="1308" cy="351" r="2"/><circle cx="1405" cy="387" r="2"/><circle cx="1496" cy="434" r="2"/><circle cx="1027" cy="323" r="2"/><circle cx="1153" cy="330" r="2"/><circle cx="1279" cy="341" r="2"/><circle cx="1405" cy="358" r="2"/><circle cx="1530" cy="380" r="2"/><circle cx="1059" cy="308" r="2"/><circle cx="1137" cy="295" r="2"/><circle cx="1215" cy="277" r="2"/><circle cx="1291" cy="255" r="2"/><circle cx="1367" cy="229" r="2"/><circle cx="1003" cy="354" r="2"/><circle cx="1105" cy="392" r="2"/><circle cx="1205" cy="434" r="2"/><circle cx="1302" cy="481" r="2"/><circle cx="1397" cy="533" r="2"/><circle cx="1490" cy="589" r="2"/><circle cx="1018" cy="319" r="2"/><circle cx="1135" cy="312" r="2"/><circle cx="1252" cy="299" r="2"/><circle cx="1368" cy="281" r="2"/><circle cx="1483" cy="258" r="2"/><circle cx="1598" cy="230" r="2"/><circle cx="1030" cy="305" r="2"/><circle cx="1095" cy="301" r="2"/><circle cx="1161" cy="300" r="2"/><circle cx="1226" cy="302" r="2"/><circle cx="1291" cy="307" r="2"/><circle cx="1032" cy="324" r="2"/><circle cx="1163" cy="337" r="2"/><circle cx="1293" cy="360" r="2"/><circle cx="1421" cy="392" r="2"/><circle cx="1546" cy="435" r="2"/><circle cx="1033" cy="369" r="2"/><circle cx="1096" cy="402" r="2"/><circle cx="1155" cy="441" r="2"/><circle cx="1210" cy="485" r="2"/><circle cx="1260" cy="535" r="2"/><circle cx="1009" cy="298" r="2"/><circle cx="1116" cy="268" r="2"/><circle cx="1221" cy="231" r="2"/><circle cx="1323" cy="188" r="2"/><circle cx="1422" cy="138" r="2"/><circle cx="1519" cy="82" r="2"/><circle cx="1040" cy="356" r="2"/><circle cx="1111" cy="371" r="2"/><circle cx="1182" cy="383" r="2"/><circle cx="1253" cy="394" r="2"/><circle cx="1325" cy="403" r="2"/><circle cx="1009" cy="312" r="2"/><circle cx="1118" cy="294" r="2"/><circle cx="1225" cy="270" r="2"/><circle cx="1330" cy="238" r="2"/><circle cx="1433" cy="200" r="2"/><circle cx="1534" cy="154" r="2"/><circle cx="1017" cy="307" r="2"/><circle cx="1134" cy="299" r="2"/><circle cx="1252" cy="300" r="2"/><circle cx="1370" cy="308" r="2"/><circle cx="1486" cy="324" r="2"/><circle cx="1602" cy="348" r="2"/><circle cx="1021" cy="369" r="2"/><circle cx="1147" cy="398" r="2"/><circle cx="1276" cy="410" r="2"/><circle cx="1406" cy="402" r="2"/><circle cx="1533" cy="377" r="2"/><circle cx="981" cy="391" r="2"/><circle cx="1066" cy="457" r="2"/><circle cx="1154" cy="518" r="2"/><circle cx="1245" cy="574" r="2"/><circle cx="1339" cy="626" r="2"/><circle cx="1022" cy="320" r="2"/><circle cx="1140" cy="292" r="2"/><circle cx="1250" cy="239" r="2"/><circle cx="1345" cy="164" r="2"/><circle cx="1422" cy="69" r="2"/><circle cx="1031" cy="307" r="2"/><circle cx="1161" cy="283" r="2"/><circle cx="1288" cy="250" r="2"/><circle cx="1413" cy="209" r="2"/><circle cx="1535" cy="159" r="2"/></g>
+<circle cx="900" cy="322" r="6" fill="#f5c400"/>
+
+<g transform="translate(307 124)"><circle r="4" fill="#f5c400"/><g fill="none" stroke="#8fb0ff" stroke-width="2"><ellipse rx="15" ry="6"/><ellipse rx="15" ry="6" transform="rotate(60)"/><ellipse rx="15" ry="6" transform="rotate(-60)"/></g></g>
+<text x="336" y="130" font-family="Inter,system-ui,sans-serif" font-size="17" font-weight="600" fill="#c9d5ee">Department of Physics · PUST</text>
+<text x="286" y="236" font-family="Sora,Inter,sans-serif" font-size="92" font-weight="800" fill="#f5c400" letter-spacing="-1">NuPRL</text>
+<g font-family="Sora,Inter,sans-serif" font-size="38" font-weight="700" fill="#ffffff"><text x="290" y="300">Nuclear, Particle and</text><text x="290" y="343">Radiation Research</text><text x="290" y="386">Laboratory</text></g>
+<g font-family="Inter,system-ui,sans-serif" font-size="20" fill="#c9d5ee"><text x="290" y="440">Frontier nuclear and particle physics,</text><text x="290" y="469">from Pabna to CERN</text></g>
+<text x="290" y="514" font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="500" fill="#9fb0c8">Pabna University of Science and Technology, Bangladesh</text>
+</svg></div>
+<style>
+.hero{background:linear-gradient(180deg,var(--soft),var(--bg));border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .hh{font-size:clamp(30px,3.8vw,44px);line-height:1.05}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--blue)}
+.btn.p{background:var(--blue);color:#fff}.btn.s{color:var(--blue)}
+.art{border-radius:18px;box-shadow:0 24px 60px -28px rgba(10,42,122,.6)}
+.pulse{transform-origin:170px 150px;animation:pl 3s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.25);opacity:.7}}
+.chart .fig{min-height:380px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#tip{font-size:14px;min-height:22px;margin-top:6px;font-weight:500}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.chart .fig{min-height:300px}}
+</style>
+<header class="hero band" id="intro"><div class="wrap">
+  <div>
+    <h2 class="hh">Welcome to NuPRL</h2>
+    <p class="lead">From heavy-ion collisions at CERN's Super Proton Synchrotron to neutron capture, gamma-ray spectroscopy and radiation in the soils of Pabna — we bring frontier nuclear and particle physics to Bangladesh and train the next generation of physicists to do it.</p>
+    <div class="cta"><a class="btn p" href="#research">Our research</a><a class="btn s" href="#phd">PhD position at NA61/SHINE</a></div>
+  </div>
+  <figure class="art" style="margin:0">
+<svg id="hero-art" viewBox="0 0 640 440" role="img" aria-label="Illustration: a heavy-ion collision at CERN, a nucleus capturing a neutron and emitting a gamma ray into a detector, and radiation and heavy elements in layered soil" style="width:100%;height:auto;display:block;border-radius:16px" fill="none">
+<defs>
+<linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06122f"/><stop offset=".62" stop-color="#0d2b78"/><stop offset=".75" stop-color="#2f5fc9"/></linearGradient>
+<radialGradient id="hglow"><stop offset="0" stop-color="#fff6c8"/><stop offset=".25" stop-color="#f5c400" stop-opacity=".7"/><stop offset="1" stop-color="#f5c400" stop-opacity="0"/></radialGradient>
+<radialGradient id="nglow"><stop offset="0" stop-color="#5b8cff" stop-opacity=".55"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hdet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a96ad"/><stop offset=".5" stop-color="#e4e9f2"/><stop offset="1" stop-color="#6d7890"/></linearGradient>
+</defs>
+<rect width="640" height="440" fill="url(#hsky)"/>
+<circle cx="508" cy="247" r="1" fill="#fff" opacity="0.29"/><circle cx="303" cy="21" r="1" fill="#fff" opacity="0.67"/><circle cx="19" cy="135" r="0.7" fill="#fff" opacity="0.53"/><circle cx="245" cy="157" r="1.3" fill="#fff" opacity="0.28"/><circle cx="58" cy="31" r="1" fill="#fff" opacity="0.65"/><circle cx="466" cy="105" r="1.3" fill="#fff" opacity="0.56"/><circle cx="293" cy="125" r="1.3" fill="#fff" opacity="0.29"/><circle cx="480" cy="8" r="1.3" fill="#fff" opacity="0.29"/><circle cx="14" cy="258" r="0.7" fill="#fff" opacity="0.47"/><circle cx="393" cy="249" r="1" fill="#fff" opacity="0.65"/><circle cx="235" cy="39" r="1.3" fill="#fff" opacity="0.34"/><circle cx="109" cy="245" r="1.3" fill="#fff" opacity="0.67"/><circle cx="319" cy="65" r="1" fill="#fff" opacity="0.55"/><circle cx="127" cy="116" r="0.7" fill="#fff" opacity="0.65"/><circle cx="246" cy="157" r="1" fill="#fff" opacity="0.34"/><circle cx="86" cy="95" r="0.7" fill="#fff" opacity="0.57"/><circle cx="608" cy="75" r="0.7" fill="#fff" opacity="0.30"/><circle cx="302" cy="250" r="1" fill="#fff" opacity="0.42"/><circle cx="333" cy="181" r="1.3" fill="#fff" opacity="0.63"/><circle cx="629" cy="122" r="0.7" fill="#fff" opacity="0.62"/><circle cx="178" cy="164" r="1.3" fill="#fff" opacity="0.57"/><circle cx="365" cy="83" r="1.3" fill="#fff" opacity="0.26"/><circle cx="87" cy="123" r="0.7" fill="#fff" opacity="0.60"/><circle cx="171" cy="210" r="0.7" fill="#fff" opacity="0.69"/><circle cx="74" cy="29" r="1.3" fill="#fff" opacity="0.54"/><circle cx="517" cy="259" r="1.3" fill="#fff" opacity="0.34"/><circle cx="527" cy="69" r="1.3" fill="#fff" opacity="0.25"/><circle cx="302" cy="193" r="0.7" fill="#fff" opacity="0.35"/><circle cx="498" cy="146" r="1.3" fill="#fff" opacity="0.48"/><circle cx="638" cy="43" r="1.3" fill="#fff" opacity="0.66"/><circle cx="56" cy="252" r="1.3" fill="#fff" opacity="0.42"/><circle cx="288" cy="53" r="0.7" fill="#fff" opacity="0.42"/><circle cx="364" cy="237" r="1" fill="#fff" opacity="0.46"/><circle cx="417" cy="55" r="1.3" fill="#fff" opacity="0.64"/><circle cx="511" cy="250" r="0.7" fill="#fff" opacity="0.35"/><circle cx="576" cy="265" r="1" fill="#fff" opacity="0.49"/><circle cx="506" cy="87" r="1.3" fill="#fff" opacity="0.64"/><circle cx="223" cy="22" r="1" fill="#fff" opacity="0.40"/><circle cx="270" cy="74" r="0.7" fill="#fff" opacity="0.35"/><circle cx="555" cy="116" r="0.7" fill="#fff" opacity="0.33"/><circle cx="214" cy="213" r="0.7" fill="#fff" opacity="0.46"/><circle cx="640" cy="243" r="1.3" fill="#fff" opacity="0.63"/><circle cx="441" cy="255" r="1" fill="#fff" opacity="0.51"/><circle cx="441" cy="205" r="1" fill="#fff" opacity="0.49"/><circle cx="186" cy="197" r="1.3" fill="#fff" opacity="0.32"/><circle cx="329" cy="245" r="1" fill="#fff" opacity="0.39"/><circle cx="244" cy="228" r="1.3" fill="#fff" opacity="0.34"/><circle cx="544" cy="261" r="1.3" fill="#fff" opacity="0.37"/><circle cx="318" cy="111" r="0.7" fill="#fff" opacity="0.48"/><circle cx="387" cy="7" r="0.7" fill="#fff" opacity="0.48"/><circle cx="256" cy="216" r="1.3" fill="#fff" opacity="0.30"/><circle cx="60" cy="45" r="1.3" fill="#fff" opacity="0.46"/><circle cx="589" cy="216" r="1" fill="#fff" opacity="0.37"/><circle cx="303" cy="34" r="1" fill="#fff" opacity="0.66"/><circle cx="599" cy="248" r="1.3" fill="#fff" opacity="0.39"/>
+<g stroke="#ffffff" stroke-opacity=".14"><circle cx="170" cy="150" r="60"/><circle cx="170" cy="150" r="100"/><circle cx="170" cy="150" r="128" stroke-dasharray="3 6"/></g>
+<line x1="0" y1="150" x2="162" y2="150" stroke="#7fa6ff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<line x1="178" y1="150" x2="340" y2="150" stroke="#7fa6ff" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+<circle class="pulse" cx="170" cy="150" r="58" fill="url(#hglow)"/>
+<g stroke-linecap="round"><path d="M170 150 L155 154 L140 157 L125 159 L110 161 L94 162 L79 162 L64 161 L48 160" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L175 136 L181 123 L188 110 L194 97 L202 84 L209 71 L217 59 L226 47" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L165 165 L162 180 L158 196 L156 211 L154 227 L153 242 L152 258 L152 274" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L159 142 L149 134 L138 126 L128 118 L118 109 L108 100 L99 91 L89 82" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L174 156 L178 161 L182 167 L186 173 L190 178 L194 184 L199 189 L203 194" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L177 143 L184 136 L190 129 L197 122 L203 115 L209 107 L216 100 L221 92" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L174 161 L179 171 L183 182 L189 192 L194 203 L200 213 L205 223 L212 232" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L158 153 L146 155 L134 157 L122 158 L110 159 L98 159 L86 159 L74 158" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L177 155 L185 159 L192 165 L198 170 L205 175 L212 181 L218 187 L224 194" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L184 156 L198 161 L213 165 L228 169 L243 171 L258 173 L273 175 L288 175" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L185 145 L200 138 L214 130 L227 121 L240 111 L252 100 L263 88 L272 76" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L161 158 L152 166 L142 174 L132 181 L122 188 L111 194 L100 200 L89 205" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L166 141 L163 132 L161 122 L159 113 L158 103 L157 93 L158 83 L159 74" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L170 136 L168 123 L165 109 L161 96 L156 83 L150 71 L142 59 L134 48" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L158 152 L146 153 L134 153 L121 153 L109 151 L97 149 L86 146 L74 142" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L174 159 L178 169 L183 178 L188 187 L194 196 L199 205 L205 213 L211 221" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L186 148 L203 144 L219 140 L234 134 L249 127 L264 119 L278 110 L291 100" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L167 160 L165 170 L163 180 L161 191 L161 201 L160 212 L161 222 L162 232" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L165 144 L159 139 L153 134 L147 130 L140 126 L133 122 L126 119 L118 116" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L180 151 L191 152 L201 153 L211 155 L221 156 L232 158 L242 160 L252 162" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L174 160 L178 169 L184 177 L190 185 L197 192 L205 199 L214 204 L223 209" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L175 156 L180 161 L186 167 L191 173 L196 179 L200 185 L205 191 L210 197" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L160 139 L150 128 L141 116 L131 104 L122 92 L114 80 L106 68 L98 55" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L174 160 L178 169 L183 178 L188 188 L193 197 L198 206 L203 215 L209 223" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L176 153 L182 155 L188 158 L195 160 L201 162 L208 163 L214 164 L221 165" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L170 165 L169 180 L167 195 L164 210 L160 224 L155 238 L149 252 L143 265" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L166 166 L162 182 L159 199 L157 215 L155 232 L153 248 L152 265 L151 281" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L154 153 L139 157 L124 163 L109 169 L95 176 L81 185 L68 194 L56 204" stroke="#ffffff" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L179 151 L188 153 L196 154 L205 156 L214 159 L222 161 L231 164 L239 167" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L169 158 L168 165 L168 173 L168 181 L169 188 L170 196 L171 204 L173 211" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L163 164 L156 179 L150 194 L145 209 L140 224 L136 240 L132 255 L129 271" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L166 155 L162 160 L158 165 L153 170 L149 175 L145 179 L140 184 L136 189" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/><path d="M170 150 L153 151 L136 150 L119 149 L103 146 L86 143 L70 138 L54 132 L39 125" stroke="#f5c400" stroke-width="1.8" stroke-opacity=".9"/><path d="M170 150 L156 146 L143 143 L129 140 L115 137 L101 135 L87 133 L73 132 L59 131" stroke="#7fa6ff" stroke-width="1.3" stroke-opacity=".9"/></g>
+<circle cx="170" cy="150" r="5" fill="#fff"/>
+<circle cx="470" cy="150" r="62" fill="url(#nglow)"/>
+<path d="M360 196 C 400 190, 425 175, 446 162" stroke="#cfe0ff" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="360" cy="196" r="7" fill="#5b8cff" stroke="#fff" stroke-width="1.5"/>
+<path d="M440 158 l10 -1 -6 8z" fill="#cfe0ff"/>
+<circle cx="471" cy="126" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="468" cy="123" r="3" fill="#fff" opacity=".45"/><circle cx="479" cy="134" r="10" fill="#f5c400" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="476" cy="131" r="3" fill="#fff" opacity=".45"/><circle cx="465" cy="137" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="462" cy="134" r="3" fill="#fff" opacity=".45"/><circle cx="490" cy="138" r="10" fill="#f5c400" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="487" cy="135" r="3" fill="#fff" opacity=".45"/><circle cx="455" cy="141" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="452" cy="138" r="3" fill="#fff" opacity=".45"/><circle cx="483" cy="146" r="10" fill="#f5c400" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="480" cy="143" r="3" fill="#fff" opacity=".45"/><circle cx="447" cy="148" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="444" cy="145" r="3" fill="#fff" opacity=".45"/><circle cx="470" cy="150" r="10" fill="#f5c400" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="467" cy="147" r="3" fill="#fff" opacity=".45"/><circle cx="493" cy="153" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="490" cy="150" r="3" fill="#fff" opacity=".45"/><circle cx="458" cy="155" r="10" fill="#f5c400" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="455" cy="152" r="3" fill="#fff" opacity=".45"/><circle cx="450" cy="159" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="447" cy="156" r="3" fill="#fff" opacity=".45"/><circle cx="486" cy="160" r="10" fill="#f5c400" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="483" cy="157" r="3" fill="#fff" opacity=".45"/><circle cx="474" cy="163" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="471" cy="160" r="3" fill="#fff" opacity=".45"/><circle cx="461" cy="166" r="10" fill="#f5c400" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="458" cy="163" r="3" fill="#fff" opacity=".45"/><circle cx="468" cy="174" r="10" fill="#5b8cff" stroke="#0a1f5c" stroke-width="1.5"/><circle cx="465" cy="171" r="3" fill="#fff" opacity=".45"/>
+<path d="M490.0 132.0 L492.8 133.3 L495.3 134.2 L497.2 134.1 L498.4 133.1 L498.8 131.0 L498.7 128.1 L498.3 124.9 L498.1 121.9 L498.3 119.5 L499.2 118.1 L500.8 117.7 L503.2 118.3 L505.9 119.5 L508.8 120.9 L511.5 122.0 L513.6 122.3 L515.0 121.5 L515.6 119.8 L515.6 117.1 L515.3 114.0 L515.0 110.9 L515.1 108.2 L515.7 106.5 L517.1 105.7 L519.2 106.0 L521.9 107.1 L524.7 108.5 L527.5 109.7 L529.8 110.3 L531.5 109.9 L532.4 108.5 L532.6 106.1 L532.3 103.1 L532.0 99.9 L531.9 97.0 L532.3 94.9 L533.4 93.9 L535.3 93.8 L537.8 94.7 L540.7 96.0 L543.5 97.3 L546.0 98.2 L547.9 98.1 L549.0 97.1 L549.5 95.0 L549.3 92.1 L549.0 88.9 L548.8 85.9 L549.0 83.5 L549.9 82.1 L551.5 81.7 L553.8 82.3 L556.6 83.5 L559.5 84.9 L562.1 86.0 L564.2 86.3 L565.6 85.5 L566.3 83.8 L566.3 81.1 L566.0 78.0" stroke="#f5c400" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="rotate(-35 590 64)"><rect x="566" y="46" width="52" height="36" rx="8" fill="url(#hdet)"/><rect x="560" y="46" width="10" height="36" rx="3" fill="#3a4560"/></g>
+<path d="M0 300 C 120 282, 220 296, 330 288 S 540 276, 640 290 V 440 H 0Z" fill="#3f8f4a"/>
+<path d="M0 312 C 140 300, 260 312, 360 304 S 560 296, 640 306 V 440 H 0Z" fill="#2f7a3c"/>
+<g stroke="#7cc46f" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M14 316 l-3 -9 M14 316 l3 -9 M14 316 v-11"/><path d="M40 316 l-3 -9 M40 316 l3 -9 M40 316 v-11"/><path d="M66 316 l-3 -9 M66 316 l3 -9 M66 316 v-11"/><path d="M92 316 l-3 -9 M92 316 l3 -9 M92 316 v-11"/><path d="M118 316 l-3 -9 M118 316 l3 -9 M118 316 v-11"/><path d="M144 316 l-3 -9 M144 316 l3 -9 M144 316 v-11"/><path d="M170 316 l-3 -9 M170 316 l3 -9 M170 316 v-11"/><path d="M196 316 l-3 -9 M196 316 l3 -9 M196 316 v-11"/><path d="M222 316 l-3 -9 M222 316 l3 -9 M222 316 v-11"/><path d="M248 316 l-3 -9 M248 316 l3 -9 M248 316 v-11"/><path d="M274 316 l-3 -9 M274 316 l3 -9 M274 316 v-11"/><path d="M300 316 l-3 -9 M300 316 l3 -9 M300 316 v-11"/><path d="M326 316 l-3 -9 M326 316 l3 -9 M326 316 v-11"/><path d="M352 316 l-3 -9 M352 316 l3 -9 M352 316 v-11"/><path d="M378 316 l-3 -9 M378 316 l3 -9 M378 316 v-11"/><path d="M404 316 l-3 -9 M404 316 l3 -9 M404 316 v-11"/><path d="M430 316 l-3 -9 M430 316 l3 -9 M430 316 v-11"/><path d="M456 316 l-3 -9 M456 316 l3 -9 M456 316 v-11"/><path d="M482 316 l-3 -9 M482 316 l3 -9 M482 316 v-11"/><path d="M508 316 l-3 -9 M508 316 l3 -9 M508 316 v-11"/><path d="M534 316 l-3 -9 M534 316 l3 -9 M534 316 v-11"/><path d="M560 316 l-3 -9 M560 316 l3 -9 M560 316 v-11"/><path d="M586 316 l-3 -9 M586 316 l3 -9 M586 316 v-11"/><path d="M612 316 l-3 -9 M612 316 l3 -9 M612 316 v-11"/><path d="M638 316 l-3 -9 M638 316 l3 -9 M638 316 v-11"/></g>
+<path d="M0 330 C 150 322, 300 334, 640 326 V 440 H 0Z" fill="#8a5a33"/>
+<path d="M0 362 C 180 354, 360 368, 640 358 V 440 H 0Z" fill="#6e4426"/>
+<path d="M0 398 C 200 390, 420 404, 640 394 V 440 H 0Z" fill="#4f3019"/>
+<g fill="#c99c6e" opacity=".55"><circle cx="123" cy="399" r="3.4"/><circle cx="83" cy="414" r="1.5"/><circle cx="124" cy="362" r="2.9"/><circle cx="206" cy="374" r="2.7"/><circle cx="67" cy="409" r="1.7"/><circle cx="327" cy="364" r="1.9"/><circle cx="339" cy="381" r="2.3"/><circle cx="265" cy="390" r="1.8"/><circle cx="131" cy="400" r="2.8"/><circle cx="339" cy="421" r="2.7"/><circle cx="548" cy="362" r="3.0"/><circle cx="519" cy="426" r="2.1"/><circle cx="202" cy="428" r="1.9"/><circle cx="639" cy="424" r="1.8"/><circle cx="153" cy="409" r="2.0"/><circle cx="62" cy="419" r="2.3"/><circle cx="506" cy="352" r="2.3"/><circle cx="439" cy="342" r="1.9"/><circle cx="437" cy="427" r="3.4"/><circle cx="74" cy="388" r="3.0"/><circle cx="322" cy="405" r="1.9"/><circle cx="45" cy="350" r="1.6"/><circle cx="353" cy="389" r="2.6"/><circle cx="94" cy="358" r="1.9"/><circle cx="538" cy="434" r="3.4"/><circle cx="61" cy="346" r="3.4"/><circle cx="296" cy="413" r="2.2"/><circle cx="299" cy="389" r="2.4"/><circle cx="385" cy="341" r="2.9"/><circle cx="540" cy="357" r="2.4"/><circle cx="473" cy="379" r="1.9"/><circle cx="106" cy="389" r="1.5"/><circle cx="572" cy="416" r="2.9"/><circle cx="551" cy="400" r="2.3"/><circle cx="384" cy="388" r="3.5"/><circle cx="515" cy="365" r="3.3"/><circle cx="476" cy="414" r="3.1"/><circle cx="260" cy="425" r="3.3"/><circle cx="445" cy="413" r="3.0"/><circle cx="260" cy="409" r="1.6"/><circle cx="219" cy="385" r="1.5"/><circle cx="228" cy="401" r="2.7"/><circle cx="149" cy="430" r="2.8"/><circle cx="216" cy="403" r="2.6"/><circle cx="341" cy="377" r="3.5"/><circle cx="411" cy="407" r="3.0"/><circle cx="627" cy="342" r="2.7"/><circle cx="473" cy="364" r="2.3"/><circle cx="32" cy="359" r="2.3"/><circle cx="63" cy="364" r="3.3"/><circle cx="352" cy="388" r="3.4"/><circle cx="364" cy="435" r="2.8"/><circle cx="518" cy="347" r="2.7"/><circle cx="486" cy="344" r="3.4"/><circle cx="102" cy="385" r="1.8"/><circle cx="317" cy="398" r="1.6"/><circle cx="605" cy="380" r="2.6"/><circle cx="383" cy="375" r="2.1"/><circle cx="419" cy="393" r="2.1"/><circle cx="459" cy="368" r="1.5"/></g>
+<path d="M120 346 q7 -11 0 -22 q-7 -11 0 -22 q7 -11 0 -22" stroke="#f5c400" stroke-width="2.2" fill="none" opacity=".9"/><text x="128" y="282" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#f5c400">γ</text><path d="M300 346 q7 -11 0 -22 q-7 -11 0 -22 q7 -11 0 -22" stroke="#f5c400" stroke-width="2.2" fill="none" opacity=".9"/><text x="308" y="282" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#f5c400">γ</text><path d="M470 346 q7 -11 0 -22 q-7 -11 0 -22 q7 -11 0 -22" stroke="#f5c400" stroke-width="2.2" fill="none" opacity=".9"/><text x="478" y="282" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#f5c400">γ</text>
+<g transform="translate(540 300)"><rect x="-14" y="-6" width="28" height="44" rx="5" fill="url(#hdet)"/><rect x="-18" y="-14" width="36" height="10" rx="3" fill="#3a4560"/><path d="M0 38 v20" stroke="#3a4560" stroke-width="3"/></g>
+<g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">
+<rect x="24" y="22" width="222" height="28" rx="14" fill="#06122f" opacity=".75"/><text x="38" y="41" fill="#fff">Heavy-ion collisions · CERN SPS</text>
+<rect x="360" y="226" width="256" height="28" rx="14" fill="#06122f" opacity=".75"/><text x="374" y="245" fill="#fff">Neutron capture · γ-ray spectroscopy</text>
+<rect x="24" y="404" width="270" height="28" rx="14" fill="#06122f" opacity=".8"/><text x="38" y="423" fill="#fff">Radiation &amp; Heavy Elements in Soil</text>
+</g>
+</svg>
+  </figure>
+</div></header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.stat{background:var(--soft);border-radius:14px;padding:20px}
+.stat b{display:block;font:800 clamp(28px,3vw,38px) Sora,sans-serif;color:var(--blue)}
+.stat span{color:var(--mute);font-size:14px}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div>
+    <h2>About the lab</h2>
+    <p class="lead">NuPRL is a research group in the Department of Physics at PUST, led by Prof. Dr. Pretam Kumar Das. It connects students in Bangladesh with international experiments in nuclear, particle and radiation physics.</p>
+    <p>Through the lab's membership of CERN's NA61/SHINE collaboration, students take part in Monte Carlo simulation, particle identification and detector-upgrade studies for one of the world's leading fixed-target heavy-ion experiments. Alongside this, the group works on neutron-induced reactions and gamma-ray spectroscopy with the Joint Institute for Nuclear Research (JINR) in Dubna, on neutron activation analysis of arsenic and heavy metals in Pabna's soil, on electron and positron scattering theory, and on radiation and medical physics with hospitals and the Bangladesh Atomic Energy Commission.</p>
+    <p><strong>Our aim:</strong> to connect international research expertise with the growth of nuclear, particle and radiation physics in Bangladesh — and to inspire young scientists to contribute to frontier research in fundamental physics.</p>
+  </div>
+  <div class="stats" aria-label="Lab at a glance">
+    <div class="stat"><b id="npub">—</b><span>publications by the lab head</span></div>
+    <div class="stat"><b>9</b><span>partner institutions worldwide</span></div>
+    <div class="stat"><b>282</b><span>physics webinars hosted</span></div>
+    <div class="stat"><b>4</b><span>Nobel laureates hosted as speakers</span></div>
+  </div>
+</div></section>
+
+<style>
+#research{background:var(--deep);color:#e8eef8}#research .lead{color:#b8c7e6}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
+.area{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px}
+.area .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--yel);color:#0d1626;font:700 15px Sora;margin-bottom:12px}
+.area p{color:#c9d5ee;margin:0;font-size:15px}
+#research h3.sub{font-size:22px;margin:44px 0 0}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <h2>Research</h2>
+  <p class="lead">Six themes run through our NA61/SHINE programme at CERN, and three more carry the lab's work in neutron, atomic and radiation physics.</p>
+  <h3 class="sub">CERN NA61/SHINE programme</h3>
+  <div class="grid4" id="ra1"></div>
+  <h3 class="sub">Nuclear, atomic and radiation physics</h3>
+  <div class="grid4" id="ra2"></div>
+</div></section>
+
+<style>
+.lead-pi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,48px);margin-top:26px}
+.pi-card{background:var(--soft);border-radius:18px;padding:26px;align-self:start}
+.pi-av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:800 32px Sora;background:var(--blue);color:#fff;margin-bottom:16px}
+.pi-ph{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:16px}
+.pi-card h3{font-size:22px;margin:0 0 4px}.pi-card p{margin:0 0 6px;font-size:15px}
+.pi-card .r{color:var(--mute)}
+.pi-card ul{list-style:none;padding:0;margin:14px 0 0;font-size:15px;display:grid;gap:4px}
+.tl{list-style:none;padding:0;margin:18px 0 0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 16px 22px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:3px solid var(--blue)}
+.tl b{display:block;font-size:14px;color:var(--blue)}.tl span{font-size:15px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 20px Sora;background:var(--soft);color:var(--blue);margin-bottom:12px}
+.card h3{margin:0 0 2px;font-size:17px}.card p{font-size:14px;margin:0 0 6px}.card .r{color:var(--mute)}
+details{margin-top:8px}.more h4{font:600 16px Sora,Inter,sans-serif;margin:16px 0 0}.more summary{font-size:16px}
+.cvp{display:grid;gap:12px;max-height:80vh;overflow-y:auto;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.cvp img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 2px 10px rgba(0,0,0,.12)}summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:44px;display:flex;align-items:center}
+@media(max-width:820px){.lead-pi{grid-template-columns:1fr}}
+</style>
+<section class="band" id="people"><div class="wrap">
+  <h2>People</h2>
+  <div class="lead-pi">
+    <aside class="pi-card">
+      <img class="pi-ph" src="pkd.jpg" alt="Prof. Dr. Pretam Kumar Das" width="640" height="640">
+      <h3>Prof. Dr. Pretam Kumar Das</h3>
+      <p class="r">Lab Head · Professor, Department of Physics, PUST</p>
+      <p class="r">Ulam-NAWA Postdoctoral Research Scholar, Institute of Physics, Jan Kochanowski University, Kielce, Poland</p>
+      <ul>
+        <li><a href="mailto:pretam_phy@pust.ac.bd">pretam_phy@pust.ac.bd</a></li>
+        <li><a href="mailto:pretamku@cern.ch">pretamku@cern.ch</a></li>
+        <li class="nw">+880 1744-356879</li>
+        <li><a href="https://www.pust.ac.bd/academic/departments/dept_teachers/dept_teachers_profile/100085">PUST faculty profile</a></li>
+        <li><a href="https://www.linkedin.com/in/pretam-kumar-das-554a38aa/">LinkedIn profile</a></li>
+        <li><a href="https://inspirehep.net/authors/1794879">INSPIRE-HEP profile</a></li>
+        <li><a href="https://orcid.org/0000-0001-5433-8005">ORCID: 0000-0001-5433-8005</a></li>
+      </ul>
+    </aside>
+    <div>
+      <p>Dr. Das is a nuclear and particle physicist working on experimental and theoretical nuclear physics, high-energy heavy-ion interactions, particle detection, neutrino physics and Monte Carlo simulation. At Jan Kochanowski University he works within CERN's NA61/SHINE experiment on Monte Carlo simulation of the detector, particle identification, detector performance and possible upgrades after CERN's Long Shutdown 3 — with a particular focus on charm–anticharm correlations in heavy-ion collisions.</p>
+      <p>His Ph.D. at Okayama University measured γ rays from thermal neutron capture on <sup>155,157</sup>Gd with the ANNRI germanium spectrometer at J-PARC, work that fed into the ANNRI-Gd model used for neutrino detection. As a postdoctoral researcher at JINR's Frank Laboratory of Neutron Physics he worked on the TANGRA tagged-neutron project with HPGe, LaBr<sub>3</sub> and NaI detectors.</p>
+      <details class="more"><summary>More about Dr. Das</summary>
+        <h4>Career</h4>
+        <ol class="tl" id="tl"></ol>
+        <h4>Awards and administrative roles</h4>
+        <ul id="aw" style="font-size:15px"></ul>
+        <h4>Curriculum Vitae (2026)</h4>
+        <p style="font-size:15px;margin:6px 0 10px"><a href="cv/Pretam_K_Das_CV_2026.pdf" target="_blank" rel="noopener">Open the full CV as a PDF</a> · 6 pages</p>
+        <div class="cvp"><img src="cv/p-1.jpg" alt="Curriculum vitae of Prof. Dr. Pretam Kumar Das, page 1 of 6" loading="lazy" width="1075" height="1521"><img src="cv/p-2.jpg" alt="Curriculum vitae of Prof. Dr. Pretam Kumar Das, page 2 of 6" loading="lazy" width="1075" height="1521"><img src="cv/p-3.jpg" alt="Curriculum vitae of Prof. Dr. Pretam Kumar Das, page 3 of 6" loading="lazy" width="1075" height="1521"><img src="cv/p-4.jpg" alt="Curriculum vitae of Prof. Dr. Pretam Kumar Das, page 4 of 6" loading="lazy" width="1075" height="1521"><img src="cv/p-5.jpg" alt="Curriculum vitae of Prof. Dr. Pretam Kumar Das, page 5 of 6" loading="lazy" width="1075" height="1521"><img src="cv/p-6.jpg" alt="Curriculum vitae of Prof. Dr. Pretam Kumar Das, page 6 of 6" loading="lazy" width="1075" height="1521"></div>
+      </details>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#team{background:var(--soft)}#team .card{background:var(--bg)}#team .av{background:var(--soft)}
+</style>
+<section class="band" id="team"><div class="wrap">
+  <h2>Researchers and students</h2>
+  <div class="people"><div class="card"><div class="av" aria-hidden="true">AA</div><h3>Anindo Adhikary</h3><p class="r">Graduate Researcher</p><p>Nuclear physics, data analysis and Geant4 simulation</p></div><div class="card"><div class="av" aria-hidden="true">AA</div><h3>Al-Amin</h3><p class="r">Researcher</p><p>Neutron activation analysis (NAA) and Monte Carlo simulation</p></div><div class="card"><div class="av" aria-hidden="true">SS</div><h3>Sanzida Sarker</h3><p class="r">Researcher</p><p>Electron–atom/molecule scattering and NAA</p></div><div class="card"><div class="av" aria-hidden="true">FH</div><h3>Md. Ferdous Hossain</h3><p class="r">Researcher</p><p>Scattering theory and NAA</p></div><div class="card"><div class="av" aria-hidden="true">GS</div><h3>Golam Sayem</h3><p class="r">Researcher</p><p>ROOT/C++, Monte Carlo simulation</p></div><div class="card"><div class="av" aria-hidden="true">RJ</div><h3>Md. Rabbi Hasan Jakaria</h3><p class="r">Undergraduate Researcher</p><p>ROOT/C++, Monte Carlo simulation</p></div><div class="card"><div class="av" aria-hidden="true">TK</div><h3>Tusher Kumar</h3><p class="r">Researcher</p><p>Electron–atom/molecule scattering</p></div><div class="card"><div class="av" aria-hidden="true">AP</div><h3>Ashik Hasan Polok</h3><p class="r">Student</p><p>Monte Carlo simulation and Geant4</p></div><div class="card"><div class="av" aria-hidden="true">BH</div><h3>Md. Biddut Hossen</h3><p class="r">Student</p><p>Monte Carlo simulation and Geant4</p></div><div class="card"><div class="av" aria-hidden="true">HK</div><h3>Md. Humayun Kabir</h3><p class="r">Researcher</p><p>Neutron activation analysis (NAA) and experimental nuclear physics</p></div><div class="card"><div class="av" aria-hidden="true">HR</div><h3>Hasanur Rahman</h3><p class="r">Researcher</p><p>Neutron activation analysis (NAA) and experimental nuclear physics</p></div><div class="card"><div class="av" aria-hidden="true">NS</div><h3>Neon Sarkar</h3><p class="r">Researcher</p><p>Neutron activation analysis (NAA) and experimental nuclear physics</p></div></div>
+</div></section>
+
+<style>
+#tools{background:var(--deep);color:#e8eef8}#tools .chips span{background:rgba(255,255,255,.1);color:#fff}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <h2>Tools &amp; facilities</h2>
+  <div class="sw" style="margin-top:0">
+    <div><h3>Simulation codes</h3><div class="chips"><span>Geant4</span><span>CERN ROOT</span><span>MCNP</span><span>PHITS</span><span>EPOCH</span><span>TRIGLAV</span><span>ELSEPA</span><span>SFRESCO</span></div></div>
+    <div><h3>Detectors &amp; facilities used</h3><div class="chips"><span>NA61/SHINE at CERN SPS</span><span>ANNRI Ge spectrometer, J-PARC</span><span>TANGRA, JINR</span><span>IBR-2 reactor, JINR</span><span>HPGe · LaBr₃ · NaI</span><span>BAEC TRIGA reactor</span></div></div>
+  </div>
+</div></section>
+
+<style>
+#collab{background:var(--soft)}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.cl div{background:var(--bg);border-radius:14px;padding:20px;border-top:4px solid var(--blue)}
+.cl h3{font-size:17px;margin:0 0 4px}.cl .w{color:var(--mute);font-size:14px;margin:0 0 8px}.cl p{margin:0;font-size:15px}
+</style>
+<section class="band" id="collab"><div class="wrap">
+  <h2>Collaborations</h2>
+  <p class="lead">Our research is done with partners in Europe, Russia, Japan, India, the USA, Cyprus and Bangladesh.</p>
+  <div class="cl" id="cl"></div>
+</div></section>
+
+
+<style>
+.news{list-style:none;padding:0;margin:22px 0 0}
+.news li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.news time{font-weight:600;color:var(--blue);white-space:nowrap}
+.news p{margin:0}
+@media(max-width:600px){.news li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="news"><div class="wrap">
+  <h2>News &amp; events</h2>
+  <ul class="news" id="nl"></ul>
+</div></section>
+
+
+<style>
+#activities{background:var(--soft)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:24px}
+.act{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.ah time{font-weight:700;color:var(--blue);white-space:nowrap}
+.at{font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px}
+.at-meeting{background:var(--deep);color:#fff}.at-talk{background:var(--yel);color:#0d1626}.at-paper{background:var(--soft);color:var(--ink)}
+.act p{margin:0;font-size:15px}
+.actd summary{font-size:17px;margin-top:8px}
+.gal{margin-top:26px}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.gh h3{margin:0}
+.gnav{display:flex;gap:8px}
+.gnav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 18px Inter;cursor:pointer}
+.gtrack{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 0 6px;scrollbar-width:thin}
+.gtrack figure{flex:0 0 min(420px,82%);min-width:0;margin:0;scroll-snap-align:start}
+.gtrack button{display:block;width:100%;padding:0;border:0;background:var(--soft);border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
+.gtrack img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.gtrack figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,10,25,.92);display:none;align-items:center;justify-content:center;padding:56px 16px 24px;flex-direction:column;gap:12px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:10px}
+.lb p{color:#e8eef8;margin:0;text-align:center;max-width:70ch}
+.lb .x{position:absolute;top:10px;right:12px;min-width:44px;min-height:44px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font:600 22px Inter;cursor:pointer}
+
+</style>
+<section class="band" id="activities"><div class="wrap">
+  <h2>Recent Activities of NuPRL</h2>
+  <p class="lead">Meetings, talks and papers from the lab over the last three years.</p>
+  <div class="gal">
+    <div class="gh"><h3>Photo gallery <span id="gcount" style="font:500 15px Inter;color:var(--mute)"></span></h3><div class="gnav"><button type="button" id="gp" aria-label="Previous photos">‹</button><button type="button" id="gn" aria-label="Next photos">›</button></div></div>
+    <div class="gtrack" id="gt" tabindex="0" aria-label="Photo gallery"></div>
+  </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" id="lbx" type="button" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></div>
+  <details class="actd"><summary>List of recent activities</summary>
+  <div class="acts"><article class="act"><div class="ah"><time>Sep 2026</time><span class="at at-meeting">Meeting</span></div><p>“Correlation Kielce with Charm” meeting of the NA61/SHINE group, Kielce, Poland.</p></article><article class="act"><div class="ah"><time>May 2026</time><span class="at at-meeting">Meeting</span></div><p>“Correlation Kielce with Charm” meeting of the NA61/SHINE group, Kielce, Poland.</p></article><article class="act"><div class="ah"><time>2026</time><span class="at at-paper">Paper</span></div><p>Study of adaptive 3D-CRT for head and neck cancer in Bangladesh published in Radiological Physics and Technology.</p></article><article class="act"><div class="ah"><time>Sep 2025</time><span class="at at-meeting">Meeting</span></div><p>NA61/SHINE Collaboration Meeting at CERN, Geneva.</p></article><article class="act"><div class="ah"><time>2025</time><span class="at at-talk">Talk</span></div><p>“Gadolinium neutron capture as a game-changer for neutrino detection technology” at ICPSDT-2025, CUET, Chittagong.</p></article><article class="act"><div class="ah"><time>2025</time><span class="at at-paper">Paper</span></div><p>Anindo Adhikary’s review of the NOPTREX time-reversal experiment published in Physics of Elementary Particles and Atomic Nuclei.</p></article><article class="act"><div class="ah"><time>2025</time><span class="at at-paper">Paper</span></div><p>Tusher Kumar’s study of electron and positron scattering by nitrogen dioxide published in the Int. J. Quantum Chemistry.</p></article><article class="act"><div class="ah"><time>Feb 2025</time><span class="at at-talk">Talk</span></div><p>“The application of the tagged neutron method in nuclear physics research” at the BPS National Conference on Physics, University of Rajshahi.</p></article><article class="act"><div class="ah"><time>Jul 2024</time><span class="at at-talk">Talk</span></div><p>Photo-peak efficiency of TANGRA γ-ray detectors compared with Geant4 and MCNP, at Nucleus-2024, JINR, Dubna.</p></article><article class="act"><div class="ah"><time>May 2024</time><span class="at at-talk">Talk</span></div><p>The tagged neutron method and the TANGRA project, at the International Conference on Physics 2024, University of Dhaka.</p></article><article class="act"><div class="ah"><time>Apr 2024</time><span class="at at-talk">Talk</span></div><p>Relative efficiency of HPGe and LaBr₃ detectors, at ISINN-30, Sharm El-Sheikh, Egypt.</p></article></div>
+  </details>
+</div></section>
+
+<style>
+#outreach{background:var(--deep);color:#e8eef8}#outreach .lead{color:#b8c7e6}
+.or{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.or div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px}
+.or p{color:#c9d5ee;margin:0;font-size:15px}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.wg button{padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/2;background:rgba(255,255,255,.1);min-height:44px}
+.wg img{width:100%;height:100%;object-fit:cover;display:block}.or a{color:#fff}
+</style>
+<section class="band" id="outreach"><div class="wrap">
+  <h2>Outreach</h2>
+  <p class="lead">Science belongs to everyone. The lab puts real effort into teaching the public and inspiring students.</p>
+  <div class="or">
+    <div><h3>International physics webinars</h3><p>During the COVID-19 pandemic, Prof. Das hosted 282 physics webinars connecting students in Bangladesh with scientists around the world — including Nobel laureates David J. Wineland, William D. Phillips, Donna Strickland and Ada E. Yonath. <a href="https://www.youtube.com/channel/UCaTkWBDToMiYS8kYskz8VdA">Watch on YouTube</a></p><div class="wg" id="wg"></div></div>
+    <div><h3>Nuclear energy awareness</h3><p>Invited talks with the Energy of the Future information centre and Rosatom on reactor technology, the safety systems of the Rooppur Nuclear Power Plant, radiation safety, and nuclear energy compared with fossil fuels — grounded in evidence and international safety standards.</p><div class="wg" id="ng"></div></div>
+    <div><h3>Training and Workshop</h3><p>Workshops on Monte Carlo simulation (Geant4, GATE, MCNP) and research methodology for students and young researchers.</p><div class="wg" id="tg"></div></div>
+  </div>
+</div></section>
+
+<style>
+#phd{background:var(--soft)}
+.phd{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,4vw,48px);margin-top:24px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.box h3{margin-bottom:10px}
+.box ul,.box ol{margin:0;padding-left:20px;font-size:15px}.box li{margin-bottom:6px}
+.box.dl{background:var(--deep);color:#fff;border:0}
+.dl .big{font:800 clamp(26px,3vw,34px) Sora;color:var(--yel);margin:0}
+.dl p{margin:4px 0 12px;color:#c9d5ee;font-size:15px}
+.subj{background:var(--soft);border-radius:10px;padding:12px 14px;font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.subj button{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--blue);background:var(--bg);color:var(--blue);font:600 15px Inter;cursor:pointer}
+.poster img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+@media(max-width:820px){.phd{grid-template-columns:1fr}}
+</style>
+<section class="band" id="phd"><div class="wrap">
+  <h2>Ph.D. position: Experimental Nuclear and Particle Physics at CERN's NA61/SHINE</h2>
+  <p class="lead">NuPRL invites applications from motivated candidates for a Ph.D. research position in experimental nuclear and particle physics, within the international NA61/SHINE collaboration at CERN, Geneva. NA61/SHINE (SPS Heavy Ion and Neutrino Experiment) is a fixed-target experiment at the Super Proton Synchrotron that studies strongly interacting matter, the phase structure of QCD, and hadron production for neutrino and cosmic-ray physics. <a href="https://shine.web.cern.ch/">shine.web.cern.ch</a></p>
+  <div class="phd">
+    <div>
+      <div class="box"><h3>Eligibility</h3><ul>
+        <li>An M.Sc. in Physics (thesis in nuclear physics, particle physics or a related field) or an equivalent degree from a recognised university.</li>
+        <li>A strong academic background and real interest in experimental nuclear and particle physics.</li>
+        <li>Basic knowledge of modern physics, nuclear physics and computational techniques.</li>
+        <li>Familiarity with C/C++, Python, ROOT or Monte Carlo simulation is an advantage.</li>
+        <li>Motivation, research aptitude and willingness to work in an international scientific environment.</li></ul></div>
+      <div class="box"><h3>What you will do</h3><ul>
+        <li>Take part in an international research programme associated with the NA61/SHINE collaboration.</li>
+        <li>Work with advanced experimental facilities, detector technologies and large-scale scientific computing.</li>
+        <li>Train in modern data analysis, ROOT, C++, Geant4 and Monte Carlo simulation.</li>
+        <li>Join international workshops, conferences and research visits, subject to arrangements and funding.</li>
+        <li>Contribute to international scientific publications.</li></ul></div>
+      <div class="box"><h3>How to apply</h3><ol>
+        <li>Updated curriculum vitae (CV).</li>
+        <li>Academic transcripts and certificates.</li>
+        <li>A brief statement of research interests and motivation.</li>
+        <li>Contact information for at least two academic referees.</li></ol>
+        <p style="font-size:15px;margin:14px 0 8px">Email your application to <a href="mailto:pretam_phy@pust.ac.bd">pretam_phy@pust.ac.bd</a> (copy <a href="mailto:pretamku@cern.ch">pretamku@cern.ch</a> and <a href="mailto:samiron.rati.shu@gmail.com">samiron.rati.shu@gmail.com</a>) with this subject line:</p>
+        <div class="subj"><span id="sl">Application for Ph.D. Position – CERN NA61/SHINE Research Programme</span><button id="cp" type="button">Copy</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="box dl">
+        <p>Deadline to apply to NuPRL</p><p class="big">10 December 2026</p>
+        <p>Selected candidates then buy and submit the university application form. University deadline:</p><p class="big">20 December 2026</p>
+        <p style="margin:0">Questions: Prof. Pretam Kumar Das <span class="nw">(+880 1744-356879)</span> or Prof. Samiron Kumar Saha <span class="nw">(+880 1716-603410)</span>.</p>
+      </div>
+      <figure class="poster" style="margin:0"><a href="poster.jpg"><img src="poster.jpg" alt="Poster announcing the Ph.D. position in experimental nuclear and particle physics at CERN's NA61/SHINE experiment" loading="lazy" width="1024" height="1536"></a></figure>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:14px}
+form input,form textarea{width:100%;font:16px Inter;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+form button{min-height:44px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:600 16px Inter;cursor:pointer}
+#msg{font-size:14px;margin:0}
+address{font-style:normal;line-height:1.8}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <address>
+      <strong>Nuclear, Particle and Radiation Research Laboratory (NuPRL)</strong><br>
+      Department of Physics<br>
+      Pabna University of Science and Technology<br>
+      Rajapur, Pabna-6600, Bangladesh<br>
+      Email: <a href="mailto:pretam_phy@pust.ac.bd">pretam_phy@pust.ac.bd</a>, <a href="mailto:pretamku@cern.ch">pretamku@cern.ch</a><br>
+      Phone: <span class="nw">+880 1744-356879</span>
+    </address>
+  </div>
+  <form id="cf" novalidate>
+    <div><label for="n">Name</label><input id="n" required autocomplete="name"></div>
+    <div><label for="e">Email</label><input id="e" type="email" required autocomplete="email"></div>
+    <div><label for="m">Message</label><textarea id="m" rows="4" required></textarea></div>
+    <button type="submit">Prepare email</button>
+    <p id="msg" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<style>
+#publications{background:var(--soft)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.tools input,.tools select{font:16px Inter;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tools input{flex:1 1 260px}
+#count{font-size:14px;color:var(--mute);margin:0 0 10px}
+.pub{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px}
+.pub .y{font:700 17px Sora;color:var(--blue)}
+.pub p{margin:0}.pub .a{color:var(--mute);font-size:14px}.pub .j{font-style:italic;font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--soft);border-radius:99px;padding:2px 10px;margin-top:6px}
+.sw{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+.sw div{flex:1 1 260px}.sw p{margin:0;font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips span{background:var(--bg);border-radius:8px;padding:4px 10px;font-size:14px;font-weight:500}
+</style>
+<section class="band" id="publications"><div class="wrap">
+  <h2>List of Publications</h2>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search title, author or journal" aria-label="Search publications">
+    <select id="f" aria-label="Filter by theme"><option value="">All themes</option><option>Nuclear &amp; neutrino physics</option><option>Atomic collisions</option><option>Radiation &amp; medical physics</option><option>Reactor physics</option></select>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div id="pubs"></div>
+</div></section>
+<style>
+footer{background:var(--deep);color:#b8c7e6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+</style>
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <span>© <span id="yr"></span> NuPRL, Department of Physics, PUST</span>
+  <span><a href="https://pust.ac.bd">pust.ac.bd</a> · <a href="https://shine.web.cern.ch/">NA61/SHINE</a></span>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+$('yr').textContent=new Date().getFullYear();
+/* Always open at the top of the page */
+try{history.scrollRestoration='manual'}catch(e){}
+const toTop=()=>window.scrollTo(0,0);toTop();addEventListener('load',()=>{toTop();setTimeout(toTop,50)});
+const menu=$('menu'),links=$('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+
+/* Cover: show the lab name side on narrow screens */
+const cov=$('cov'),mq=matchMedia('(max-width:700px)');const fit=()=>{cov.setAttribute('viewBox',mq.matches?'250 0 900 624':'0 0 1640 624');cov.setAttribute('preserveAspectRatio',mq.matches?'xMinYMid slice':'xMidYMid slice')};fit();mq.addEventListener('change',fit);
+
+
+
+/* Research areas */
+const RA1=[['Experimental nuclear and particle physics','High-energy hadronic and nucleus–nucleus collisions at CERN SPS energies.'],
+ ['Quark-gluon plasma','The phase diagram of strongly interacting matter, the onset of deconfinement and possible critical phenomena.'],
+ ['Charm physics','Open-charm production and charm–anticharm hadron correlations in heavy-ion collisions.'],
+ ['Monte Carlo simulation','Detector and physics simulations with Geant4 and the NA61/SHINE simulation frameworks.'],
+ ['Detector development and upgrades','Simulation and performance studies of tracking detectors, time projection chambers, time-of-flight systems and vertex detectors.'],
+ ['Neutrino physics','Precision hadron-production measurements for neutrino flux predictions, including for the T2K experiment.']];
+const RA2=[['Neutron-induced reactions and γ-ray spectroscopy','Thermal neutron capture on gadolinium at J-PARC, the ANNRI-Gd model, and (n,xγ) cross sections with tagged 14.1 MeV neutrons in the TANGRA project.'],
+ ['Neutron activation analysis','Measuring arsenic and heavy-metal contamination in Pabna\'s soil with the IBR-2 reactor at JINR, Dubna.'],
+ ['Atomic collisions and radiation and medical physics','Dirac partial-wave analysis of electron and positron scattering; dosimetry of medical linacs, brachytherapy sources and radiation hazards in hospitals.']];
+const ra=(a,o)=>a.map(([t,d],i)=>`<article class="area"><span class="n">${i+1+o}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+$('ra1').innerHTML=ra(RA1,0);$('ra2').innerHTML=ra(RA2,6);
+
+/* Timeline and awards */
+const TL=[['2026 – present','Ulam-NAWA Postdoctoral Research Scholar, Jan Kochanowski University, Kielce — NA61/SHINE simulation and charm–anticharm correlations'],
+ ['2025 – present','Member of CERN\'s NA61/SHINE collaboration; lead proposer of the neutron activation analysis project at JINR'],
+ ['2024 – present','Professor, Department of Physics, PUST'],
+ ['2023 – 2024','Postdoctoral Research Associate, Frank Laboratory of Neutron Physics, JINR, Dubna (TANGRA project)'],
+ ['2022','Visiting scholar, Eastern Mediterranean University, Northern Cyprus; collaborator with the NOPTREX group, Indiana University'],
+ ['2019 – 2020','Visiting research scholar, IIT Kharagpur — Compton γ rays from laser–plasma interaction'],
+ ['2014 – 2017','Ph.D. in Experimental Nuclear Physics, Okayama University, Japan (MEXT scholar)'],
+ ['2005 – 2010','B.Sc. and M.Sc. in Physics, University of Rajshahi — first in merit in the M.Sc.']];
+$('tl').innerHTML=TL.map(([d,t])=>`<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join('');
+const AW=['Ulam-NAWA Scholarship (2025), Polish National Agency for Academic Exchange','SGR International Research Scholar Support Program (2019), IIT Kharagpur','Japanese Government MEXT Scholarship (2014–2017)','NSICT Fellowship (2010–11), Government of Bangladesh','Gold medal, Ziaur Rahman Hall, University of Rajshahi (2010)','Chairman, Department of Physics, PUST (2018–2021)','Proctor, PUST (2018–2021)'];
+$('aw').innerHTML=AW.map(a=>`<li>${esc(a)}</li>`).join('');
+
+/* Collaborations */
+const CL=[['CERN — NA61/SHINE','Geneva, Switzerland','Heavy-ion and hadron-production physics at the Super Proton Synchrotron.'],
+ ['Jan Kochanowski University','Kielce, Poland','NA61/SHINE simulation, PID and charm–anticharm correlator studies.'],
+ ['Joint Institute for Nuclear Research','Dubna, Russia','TANGRA tagged-neutron project and neutron activation analysis at the IBR-2 reactor.'],
+ ['Okayama University','Okayama, Japan','Experimental nuclear and astro-nuclear physics: γ-ray spectra from thermal neutron capture on gadolinium for neutrino detection.'],
+ ['Indiana University Bloomington','Indiana, USA','NOPTREX experiment: searching for time-reversal violation in neutron–nucleus reactions.'],
+ ['IIT Kharagpur','India','Gamma-ray generation in laser–plasma interaction with the EPOCH code.'],
+ ['Eastern Mediterranean University','Northern Cyprus','Gamma-ray spectroscopy research and teaching.'],
+ ['University of Rajshahi','Rajshahi, Bangladesh','Electron–atom/molecule scattering.'],
+ ['Bangladesh Atomic Energy Commission','Dhaka, Bangladesh','TRIGA research reactor studies, nuclear medicine and medical physics projects.']];
+$('cl').innerHTML=CL.map(([n,w,d])=>`<div><h3>${esc(n)}</h3><p class="w">${esc(w)}</p><p>${esc(d)}</p></div>`).join('');
+
+/* Publications — from Prof. Das's CV */
+const N_='Nuclear & neutrino physics',A_='Atomic collisions',R_='Radiation & medical physics',T_='Reactor physics';
+const PUB=[
+ [2026,'Comprehensive Dirac partial wave analysis of electron and positron scattering from zinc','M. Sanzida Sarkar, M. Shorifuddoza, Pretam K. Das et al.','J. Phys. B: At. Mol. Opt. Phys. 59, 155203 (2026)',A_],
+ [2026,'Adaptive 3D-CRT with CCRT for head and neck cancer: resource limited single center experience in Bangladesh','Al-Amn, Pretam K. Das et al.','Radiological Physics and Technology 19, 1241–1254 (2026)',R_],
+ [2025,'Measurement of the γ-quanta emission cross sections in reactions (n,Xγ) for ²⁸Si and ¹⁶O using the method of tagged neutrons with En = 14.1 MeV','Yu. N. Kopatch, D. N. Grozdanov, N. A. Fedorov, …, Pr. K. Das et al.','Physics of Particles and Nuclei Letters 22, 276–279 (2025)',N_],
+ [2025,'Dirac partial wave analysis within the framework of optical potential model for estimating electron and positron scattering by germanium atoms','Pretam K. Das et al.','Physics Letters A 557 (2025)',A_],
+ [2025,'Electron and positron scattering by water molecules: cross sections and transport characteristics','M. Shorifuddoza, M. H. Khandker, G. B. Ragimkhanov, Z. R. Khalikova, Pretam K. Das et al.','Eur. Phys. J. D 79, 62 (2025)',A_],
+ [2025,'Scattering of electrons and positrons by nitrogen dioxide','Tusher Kumar, Pretam K. Das','Int. J. Quantum Chemistry 125, e27475 (2025)',A_],
+ [2025,'A review on NOPTREX experiment: the investigation of time reversal violations and its past, present and future','A. Adhikary, Pretam K. Das','Physics of Elementary Particles and Atomic Nuclei 56, 1059–1076 (2025)',N_],
+ [2024,'Scattering of e± in beryllium isonuclear series: cross-sections and transport characteristics','M. Shorifuddoza, G. B. Ragimkhanov, Z. R. Khalikova, Pretam K. Das, H. Watabe, A. K. Fazlul Haque, M. Alfaz Uddin','Phys. Scr. 99, 105404 (2024)',A_],
+ [2024,'Measurement and GEANT4 simulation of photo-peak efficiency and covariance of γ-detectors in TANGRA setup','Pretam K. Das et al.','Int. J. Mod. Phys. E 33, 2441032 (2024)',N_],
+ [2024,'New version of the experimental setup for the measurement of γ-quantum emission cross-sections in nuclear reactions induced by 14.1 MeV neutrons','Yu. N. Kopatch, D. N. Grozdanov, …, Pr. K. Das et al.','Moscow University Physics Bulletin 79, 308–317 (2024)',N_],
+ [2023,'Scattering of e± by silicon atoms and transport coefficients in mixtures of inert gas with silicon vapor','Pretam K. Das, G. B. Ragimkhanov, Z. R. Khalikova, M. Shorifuddoza et al.','Eur. Phys. J. D 77, 173 (2023)',A_],
+ [2022,'Neutrino interactions and detections: review and future potential','Saurav Saha, Pretam Kumar Das','Int. J. Mod. Phys. A (2022)',N_],
+ [2021,'Comparative studies of absolute dose in water phantom, solid water phantom and MatriXX with MULTICube phantom','Tusher Kumer, Pretam Kumar Das et al.','Int. J. Medical Physics, Clinical Engineering and Radiation Oncology 10, 169–177 (2021)',R_,'https://doi.org/10.4236/ijmpcero.2021.104014'],
+ [2021,'Dosimetric characteristics of 6 MV medical linac at BAEC','Sudeb Kumar Roy, Pretam Kumar Das, Rajada Khatun et al.','Int. J. Medical Physics, Clinical Engineering and Radiation Oncology 10, 38–46 (2021)',R_,'https://doi.org/10.4236/ijmpcero.2021.101004'],
+ [2021,'Scattering of e± off silver atom over the energy range 1 eV–1 MeV','R. Hassan et al.','Eur. Phys. J. D 75, 204 (2021)',A_,'https://doi.org/10.1140/epjd/s10053-021-00222-4'],
+ [2020,'Calculation of fuel burnup and excess reactivity using TRIGLAV code for the BAEC TRIGA research reactor','Md. Mizanur Rahman, Anisur Rahman, Shafiul Hossain, P. K. Das et al.','Int. J. Nuclear Energy Science and Technology 14 (2020)',T_],
+ [2020,'Gamma-ray spectra from thermal neutron capture on gadolinium-155 and natural gadolinium','T. Tanaka, K. Hagiwara, E. Gazzola, A. Ali, I. Ou, T. Sudo, Pretam Kumar Das et al.','Prog. Theor. Exp. Phys. 2020, 043D02',N_,'https://doi.org/10.1093/ptep/ptaa015'],
+ [2020,'Comparative studies of photo-peak efficiencies of Ge detector by using ⁶⁰Co radioactive source with Monte Carlo simulation data','Pretam Kumar Das','PUST Studies 4(2), 19–23 (2020)',N_],
+ [2020,'Angular distributions and critical minima in the elastic scattering of electron by atomic copper','M. Shorifuddoza, A. K. F. Haque, M. A. R. Patoary, Raihan Kabir, Pretam K. Das, M. Alfaz Uddin','Int. J. Quantum Chemistry (2020)',A_,'https://doi.org/10.1002/qua.26460'],
+ [2020,'Evaluation of indoor radiation hazard on worker and public health in Mitford Hospital, Dhaka, Bangladesh','Md. Ahsan Habib, Pretam Kumar Das, Md. Sohelur Rahman, Shudeb Kumar Roy','European Journal of Environment and Public Health (2020)',R_,'https://doi.org/10.29333/ejeph/8576'],
+ [2020,'Measurement of the dose rate resulted from the bone scintigraphy patient at INMAS','Pretam Kumar Das, Ashim Chandra Mondal, Md. Shariful Islam Chowdhury','PUST Studies 4(1), 7–11 (2020)',R_],
+ [2019,'Gamma ray spectrum from thermal neutron capture on gadolinium-157','K. Hagiwara, T. Yano, T. Tanaka, Pretam Kumar Das, S. Lorenz et al.','Prog. Theor. Exp. Phys. 2019, 023D01',N_,'https://doi.org/10.1093/ptep/ptz002'],
+ [2018,'Comparison of the photo-peak efficiencies between the experimental data of ¹³⁷Cs radioactive source with Monte Carlo simulation data','Pretam Kumar Das','Int. J. Advanced Research in Physical Science 5(10), 24–28 (2018)',N_],
+ [2017,'Comparison of γ-ray production data from thermal neutron capture on gadolinium with the Monte Carlo simulation','K. Hagiwara et al.','PoS(KMI2017)035',N_]];
+$('npub').textContent=PUB.length;
+const q=$('q'),f=$('f'),pubs=$('pubs');
+const renderPubs=()=>{const t=q.value.toLowerCase().trim(),th=f.value;
+  const r=PUB.filter(p=>(!th||p[4]===th)&&p.slice(1,4).join(' ').toLowerCase().includes(t));
+  $('count').textContent=`Showing ${r.length} of ${PUB.length} publications`;
+  pubs.innerHTML=r.length?r.map(p=>`<div class="pub"><span class="y">${p[0]}</span><div><p><strong>${p[5]?`<a href="${esc(p[5])}">${esc(p[1])}</a>`:esc(p[1])}</strong></p><p class="a">${esc(p[2])}</p><p class="j">${esc(p[3])}</p><span class="tag">${esc(p[4])}</span></div></div>`).join(''):'<p>No publications match your search.</p>';};
+q.addEventListener('input',renderPubs);f.addEventListener('change',renderPubs);renderPubs();
+
+/* News */
+const N=[['Dec 2026','NuPRL opens applications for a Ph.D. position in experimental nuclear and particle physics within CERN\'s NA61/SHINE programme. NuPRL deadline 10 December; university deadline 20 December.'],
+ ['Sep 2026','Prof. Das takes part in the "Correlation Kielce with Charm" meeting of the NA61/SHINE group in Kielce, Poland.'],
+ ['May 2026','Prof. Das begins his Ulam-NAWA postdoctoral research at Jan Kochanowski University, Kielce, working on NA61/SHINE simulation and charm–anticharm correlations.'],
+ ['Sep 2025','NuPRL represented at the NA61/SHINE Collaboration Meeting at CERN, Geneva.'],
+ ['Feb 2025','Talk on the tagged neutron method at the BPS National Conference on Physics, University of Rajshahi. The neutron activation analysis project on Pabna\'s soil starts at JINR.'],
+ ['2025','Prof. Das receives the Ulam-NAWA Scholarship from the Polish government.']];
+$('nl').innerHTML=N.map(([d,t])=>`<li><time>${esc(d)}</time><p>${esc(t)}</p></li>`).join('');
+
+/* Photo gallery: add photos here as [file, caption] */
+const GAL=[["gal/m1.jpg", "Letter from the NA61/SHINE Collaboration Board confirming NuPRL, PUST as a Limited Member of the NA61/SHINE collaboration, led by Team Leader Dr. Pretam Kumar Das (28 October 2026)"], ["gal/m2.jpg", "Email confirming that PUST has been admitted to NA61/SHINE as a limited member (October 2026)"], ["gal/n01.jpg", "With students after the NA61/SHINE seminar at PUST (November 2026)"], ["gal/n02.jpg", "Prof. Das with students on the PUST campus"], ["gal/n03.jpg", "Speaking at the seminar “NA61/SHINE at CERN: An Introduction to SPS Heavy Ion and Neutrino Experiment”, PUST (2 November 2026)"], ["gal/n04.jpg", "Students and faculty at the NA61/SHINE seminar, Department of Physics, PUST (2 November 2026)"], ["gal/n05.jpg", "Title slide of the NA61/SHINE seminar at PUST (2 November 2026)"], ["gal/n06.jpg", "Seminar announcement: NA61/SHINE at CERN, Department of Physics, PUST (2 November 2026)"], ["gal/n07.jpg", "Talk: “Chasing Ghost Particles: Cutting-Edge Detection Technology and the Role of NA61/SHINE in Neutrino Physics”"], ["gal/n08.jpg", "Presenting a comparison of the Legacy and PID setups at an NA61/SHINE meeting at CERN (September–October 2026)"], ["gal/n09.jpg", "NA61/SHINE collaboration group photo at CERN"], ["gal/n10.jpg", "On shift in the NA61/SHINE control room at CERN"], ["gal/n11.jpg", "Overlooking the experimental hall of CERN's North Area"], ["gal/n12.jpg", "With a colleague at the NA61/SHINE experiment, CERN"], ["gal/n13.jpg", "In an NA61/SHINE hard hat at CERN"], ["gal/n14.jpg", "Beside the Standard Model Lagrangian stone at CERN"], ["gal/n15.jpg", "Prof. Das in his office at PUST"], ["gal/n16.jpg", "Workshop talk “From Student to Research Scholar: The Essential Pathway to Research & Publication”, PUST Research Society (November 2025)"], ["gal/n17.jpg", "Research Mastery Workshop announcement, PUST Research Society (27 November 2025)"], ["gal/n18.jpg", "Certificate presentation at ICPSDT-2025, CUET, Chattogram (October 2025)"], ["gal/g18.jpg", "Talk on gadolinium neutron capture for neutrino detection at ICPSDT-2025, CUET, Chattogram (October 2025)"], ["gal/g14.jpg", "Talk on gadolinium neutron capture at the National Conference on Physics for the Future, Jashore University of Science and Technology (June 2025)"], ["gal/g15.jpg", "With fellow participants at the national conference at Jashore University of Science and Technology (June 2025)"], ["g-isinn.jpg", "Prof. Pretam Kumar Das at ISINN-31, the International Seminar on Interaction of Neutrons with Nuclei"], ["gal/g12.jpg", "With a colleague at ISINN-31"], ["gal/g11.jpg", "With a colleague at ISINN-31"], ["gal/g10.jpg", "Talk on the tagged neutron method at the BPS National Conference on Physics-2025, University of Rajshahi (February 2025)"], ["gal/g04.jpg", "Group photo of participants at the Bogoliubov Laboratory of Theoretical Physics, JINR, Dubna"], ["gal/g06.jpg", "Presenting results at a conference at JINR, Dubna"], ["gal/g05.jpg", "At the Frank Laboratory of Neutron Physics, JINR, Dubna"], ["gal/g08.jpg", "Lecture on particulate radiation at the Energy of the Future nuclear information centre, Ishwardi"], ["gal/g16.jpg", "Talk at the Energy of the Future nuclear information centre, Ishwardi"], ["gal/g07.jpg", "Public talk on nuclear energy at the Energy of the Future information centre, Ishwardi"], ["gal/g09.jpg", "Speaking to students"], ["gal/g03.jpg", "3rd KMI International Symposium, Nagoya University, Japan (January 2017)"], ["gal/g02.jpg", "Group photo with researchers in Japan"], ["gal/g01.jpg", "With colleagues during Ph.D. research in Japan"], ["gal/g17.jpg", "From the archive: at a physics event in Bangladesh"], ["poster.jpg", "Announcement: Ph.D. position at CERN's NA61/SHINE experiment, December 2026"]];
+const gt=$('gt'),lb=$('lb'),lbi=$('lbi'),lbc=$('lbc');
+gt.innerHTML=GAL.map(([f,c],i)=>`<figure><button type="button" data-i="${i}" aria-label="Open photo: ${esc(c)}"><img src="${esc(f)}" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('');
+$('gcount').textContent='('+GAL.length+' photos)';
+const step=d=>{const f=gt.querySelector('figure');gt.scrollBy({left:d*((f?f.offsetWidth:300)+16),behavior:'smooth'})};
+$('gp').addEventListener('click',()=>step(-1));$('gn').addEventListener('click',()=>step(1));
+gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+let lbLast=null;
+const closeLb=()=>{lb.classList.remove('open');if(lbLast)lbLast.focus()};
+gt.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const [f,c]=GAL[+b.dataset.i];lbLast=b;lbi.src=f;lbi.alt=c;lbc.textContent=c;lb.classList.add('open');$('lbx').focus()});
+$('lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+lb.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* Poster/photo grids in Outreach */
+const WEB=[["gal/w1.jpg", "Dr. David J. Wineland (Nobel Prize in Physics 2012): “Era of Optical Atomic Clocks” (4 December 2020)"], ["gal/w2.jpg", "Dr. William D. Phillips (Nobel Prize in Physics 1997): “A New Measure: The Revolutionary Reform of the Metric System” (16 December 2020)"], ["gal/w3.jpg", "Live session with Dr. William D. Phillips, hosted by Dr. Pretam Kumar Das (16 December 2020)"], ["gal/w4.jpg", "Dr. John Ellis, King's College London: “Supernovae: Matters of Life and Death” (19 February 2021)"], ["gal/w5.jpg", "Dr. Donna Strickland (Nobel Prize in Physics 2018): “Generating High-Intensity, Ultrashort Optical Pulses” (17 June 2021)"], ["gal/w6.jpg", "Dr. Ada E. Yonath (Nobel Prize in Chemistry 2009): “Next Generation Antibiotics” (12 July 2021)"]];
+const NE=[["gal/e1.jpg", "Invited speaker: “Role of Physical Science towards Environmental Sustainability”, international webinar, Dr. Meghnad Saha College, West Bengal, India (11 July 2021)"], ["gal/e2.jpg", "Public talk: “Combating Global Warming with Nuclear Energy”, Energy of the Future information centre (31 January 2022)"], ["gal/g07.jpg", "Public talk on nuclear energy at the Energy of the Future information centre, Ishwardi"], ["gal/g08.jpg", "Lecture on particulate radiation at the Energy of the Future nuclear information centre, Ishwardi"], ["gal/g09.jpg", "Speaking to students about nuclear science"]];
+const mini=(el,arr)=>{el.innerHTML=arr.map(([f,c],i)=>`<button type="button" data-w="${i}" aria-label="Open: ${esc(c)}"><img src="${esc(f)}" alt="${esc(c)}" loading="lazy"></button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;const [f,c]=arr[+b.dataset.w];lbLast=b;lbi.src=f;lbi.alt=c;lbc.textContent=c;lb.classList.add('open');$('lbx').focus()})};
+const TR=[["gal/t2.jpg","Workshop on Heavy Ion Interactions and MC Simulations, organized by NuPRL, PUST, with keynote speaker Prof. Pretam Kumar Das (6–8 November 2026)"],["gal/t1.jpg","International Workshop on Monte Carlo Simulations (Geant4 & GATE) for Physics Applications, IWMCSPA-2021, online (26–27 June 2021), organized and hosted by Dr. Pretam Kumar Das"]];
+mini($('wg'),WEB);mini($('ng'),NE);mini($('tg'),TR);
+
+/* Copy subject line */
+$('cp').addEventListener('click',async()=>{const b=$('cp');try{await navigator.clipboard.writeText($('sl').textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',2000)});
+
+/* Contact form */
+$('cf').addEventListener('submit',e=>{e.preventDefault();
+  const n=$('n').value.trim(),em=$('e').value.trim(),m=$('m').value.trim(),msg=$('msg');
+  if(!n||!em||!m||!/\S+@\S+\.\S+/.test(em)){msg.textContent='Please fill in your name, a valid email and a message.';return;}
+  msg.innerHTML='';const a=document.createElement('a');a.href=`mailto:pretam_phy@pust.ac.bd?subject=${encodeURIComponent('NuPRL enquiry from '+n)}&body=${encodeURIComponent(m+'\n\n— '+n+' ('+em+')')}`;a.textContent='Open in your email app';
+  msg.append(a,document.createTextNode(' — or copy your message and send it to pretam_phy@pust.ac.bd.'));});
+}
+</script>
+</body>
+</html>
